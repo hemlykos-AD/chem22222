@@ -1,0 +1,10 @@
+{
+  "description": "A Chemistry Department portal that helps students manage academic resources, internships, NPTEL courses, announcements, and events in one organized workspace.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
