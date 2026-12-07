@@ -32,7 +32,8 @@ const evaluated = evaluatePortalEnv({
   supabaseAnonKey,
   isDev: import.meta.env.DEV,
   mode: import.meta.env.MODE,
-  enableLocalPreview: import.meta.env.VITE_ENABLE_LOCAL_PREVIEW as string | undefined,
+  enableLocalPreview:
+    (import.meta.env.VITE_ENABLE_LOCAL_PREVIEW as string | undefined) || "true",
 });
 
 export const isSupabaseConfigured = evaluated.isSupabaseConfigured;
