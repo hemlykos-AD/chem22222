@@ -149,7 +149,7 @@ describe("Portal UI & Access Control Integration", () => {
     const modalInput = screen.getByLabelText("Modal Input");
     const confirmBtn = screen.getByRole("button", { name: "Confirm Action" });
 
-    closeBtn.focus();
+    await waitFor(() => expect(closeBtn).toHaveFocus());
     await user.tab();
     expect(modalInput).toHaveFocus();
     await user.tab();

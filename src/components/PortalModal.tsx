@@ -56,16 +56,26 @@ export function PortalModal({
   }, [open, onClose]);
 
   useEffect(() => {
+    let rafId: number | null = null;
     if (open) {
       previouslyFocusedRef.current =
         document.activeElement instanceof HTMLElement ? document.activeElement : null;
-      requestAnimationFrame(() => closeButtonRef.current?.focus());
-      return;
+      rafId = requestAnimationFrame(() => {
+        if (modalRef.current && !modalRef.current.contains(document.activeElement)) {
+          closeButtonRef.current?.focus();
+        }
+      });
+      return () => {
+        if (rafId !== null) cancelAnimationFrame(rafId);
+      };
     }
     if (previouslyFocusedRef.current && document.contains(previouslyFocusedRef.current)) {
       const target = previouslyFocusedRef.current;
       previouslyFocusedRef.current = null;
-      requestAnimationFrame(() => target.focus());
+      rafId = requestAnimationFrame(() => target.focus());
+      return () => {
+        if (rafId !== null) cancelAnimationFrame(rafId);
+      };
     }
   }, [open]);
 
